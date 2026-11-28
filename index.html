@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>シクミラボ SIKUMI LAB — 動くところまで、やってみる。</title>
 <meta name="description" content="気になったことを手を動かして確かめる、個人の研究室。つくったもの、止まったもの、これからのものの記録。">
-<link rel="icon" href="favicon.svg?v=20261129-2" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=20261129-3" type="image/svg+xml">
 <style>
 :root{
   --navy:#1C3557;
@@ -331,10 +331,10 @@ const SECTIONS = [
   "live": true,
   "tech": "JavaScript / Canvas API / 座標変換 / Pointer Events / Web Audio API / localStorage / PWA",
   "lede": "主砲と装備を育てながら、4つの視点で戦場を飛ぶブラウザシューティングゲームです。同じ場所でも、上から弾の隙間を読むか、コックピットから迫る敵を迎え撃つかで、遊ぶ感覚や難しさが変わります。",
-  "image": "img/danmac-deck-20261129.webp",
+  "image": "img/danmac-deck-20261129-3.webp",
   "sub": [
     "img/danmac-portrait-20261129.webp",
-    "img/danmac-landscape-20261129.webp"
+    "img/danmac-landscape-20261129-3.webp"
   ],
   "url": "https://danmac.sikumilab.com/",
   "record": {
@@ -1216,7 +1216,7 @@ const PLACEHOLDER = `
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const ASSET_VERSION = "20261129-2";
+const ASSET_VERSION = "20261129-3";
 const assetURL = src => src + (src.includes("?") ? "&" : "?") + "v=" + ASSET_VERSION;
 
 function cardHTML(item, id){
