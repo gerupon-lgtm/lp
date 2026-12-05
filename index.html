@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>シクミラボ SIKUMI LAB — 動くところまで、やってみる。</title>
 <meta name="description" content="気になったことを手を動かして確かめる、個人の研究室。つくったもの、止まったもの、これからのものの記録。">
-<link rel="icon" href="favicon.svg?v=20261205-3" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=20261205-4" type="image/svg+xml">
 <style>
 :root{
   --navy:#1C3557;
@@ -326,7 +326,7 @@ const SECTIONS = [
     note: "URLを開けば、その場で試せます。",
     items: [
 {
-  "name": "サーキットラボ",
+  "name": "ダイオードサーキットラボ",
   "state": "公開中・検証中",
   "live": true,
   "tech": "JavaScript / Web Audio API / Canvas API / FFT / ダイオード / オペアンプ / RC回路 / 数値計算 / DXF / PWA",
@@ -1236,7 +1236,7 @@ const PLACEHOLDER = `
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const ASSET_VERSION = "20261205-3";
+const ASSET_VERSION = "20261205-4";
 const assetURL = src => src + (src.includes("?") ? "&" : "?") + "v=" + ASSET_VERSION;
 
 function cardHTML(item, id){
