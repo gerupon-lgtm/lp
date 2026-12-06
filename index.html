@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>シクミラボ SIKUMI LAB — 動くところまで、やってみる。</title>
 <meta name="description" content="気になったことを手を動かして確かめる、個人の研究室。つくったもの、止まったもの、これからのものの記録。">
-<link rel="icon" href="favicon.svg?v=20261206-1" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=20261206-2" type="image/svg+xml">
 <style>
 :root{
   --navy:#1C3557;
@@ -348,9 +348,9 @@ const SECTIONS = [
     "a": "同じギター録音を使い、音量の飛び出しと波形の変化を調べた。強い入力でダイオードが早めに働くよう回路を調整し、アタックを歪みで受け止める方向へ改めた。\n\n入力ゲインで回路へのかかり方を変え、出力側では聴く音量を調整する。試聴用の音量補正に加え、実際の出力回路で原音と同じ平均音量になるツマミの位置も確認できる。\n\nキャビネットは、公開されている周波数カーブを参考にした試聴モデルを追加した。回路を替えても同じキャビネット設定を保ち、回路側の違いと、後段の響きの違いを確かめられるようにした。\n\n製作用の図は、入力から出力、電源、ジャック、フットスイッチまでを一枚で追える形にした。ピン番号や極性、端子ごとの接続先も添えている。\n\n音源の処理はブラウザ内で行い、入力したWAVは外部へ送らない。準備後は通信なしでも使える。計算には近似を含み、製作例を組んで電圧や音を測る検証はこれからになる。\n\n昔は、部品を交換してから音を確かめていた。今度は画面の中で試し、気に入った回路を実際に組んでみたい。"
   },
   "video": {
-    "src": "img/circuit-demo-20261206.mp4",
-    "poster": "img/circuit-demo-poster-20261206.webp",
-    "caption": "試聴操作の記録（v0.20.0・約59秒）。同じギター演奏で、原音と加工音、回路やキャビネットを切り替える様子です。音声付きで再生できます。"
+    "src": "img/circuit-demo-20261206-2.mp4",
+    "poster": "img/circuit-demo-poster-20261206-2.webp",
+    "caption": "試聴操作の記録（v0.20.3・約57秒）。同じギター演奏で、原音と加工音、回路やキャビネットを切り替える様子です。音声付きで再生できます。"
   }
 },
 
@@ -1245,7 +1245,7 @@ const PLACEHOLDER = `
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const ASSET_VERSION = "20261206-1";
+const ASSET_VERSION = "20261206-2";
 const assetURL = src => src + (src.includes("?") ? "&" : "?") + "v=" + ASSET_VERSION;
 
 function cardHTML(item, id){
