@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>シクミラボ SIKUMI LAB — 動くところまで、やってみる。</title>
 <meta name="description" content="気になったことを手を動かして確かめる、個人の研究室。つくったもの、止まったもの、これからのものの記録。">
-<link rel="icon" href="favicon.svg?v=20261205-6" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=20261206-1" type="image/svg+xml">
 <style>
 :root{
   --navy:#1C3557;
@@ -109,6 +109,9 @@ button.more:focus-visible,a.visit:focus-visible{outline:2px solid var(--navy-lif
 }
 .record dd{font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-line}
 .record .sub{display:block;width:100%;margin-top:14px;border:1px solid var(--line);border-radius:4px}
+.record .demo-video{margin:16px 0 4px;white-space:normal}
+.record .demo-video video{display:block;width:100%;max-height:70vh;aspect-ratio:622/1280;object-fit:contain;background:#10161c;border:1px solid var(--line);border-radius:4px}
+.record .demo-video figcaption{margin-top:7px;font-size:11.5px;line-height:1.7;color:var(--muted)}
 .record .icon-sm{display:block;width:56px;height:56px;margin-top:14px;border-radius:13px;border:1px solid var(--line)}
 .record .notice{
   margin-bottom:12px;padding:7px 11px;border-radius:4px;
@@ -329,19 +332,25 @@ const SECTIONS = [
   "name": "ダイオードサーキットラボ",
   "state": "公開中・検証中",
   "live": true,
-  "tech": "JavaScript / Web Audio API / Canvas API / FFT / ダイオード / オペアンプ / RC回路 / 数値計算 / DXF / PWA",
-  "lede": "ブラウザ上でエフェクターの部品を交換し、音や弾き方への反応を確かめる実験アプリです。同じ演奏で回路を聴き比べ、波形や倍音を確認できます。実際の製作に向けた回路図や配線先の表も用意しています。",
-  "image": "img/circuit-play-v014-20261205.webp",
+  "tech": "JavaScript / Web Audio API / Canvas API / FFT / ダイオード / オペアンプ / RC回路 / 数値計算 / キャビネットシミュレーション / DXF / PWA",
+  "lede": "ブラウザ上でエフェクターの部品を交換し、音や弾き方への反応を確かめる実験アプリです。同じ演奏で回路やキャビネットの響きを聴き比べ、波形・倍音を確認できます。実際の製作に向けた回路図や配線先の表も用意しています。",
+  "image": "img/circuit-play-v020-20261206.webp",
   "sub": [
-    "img/circuit-build-v014-20261205.webp",
-    "img/circuit-schematic-v014-20261205.webp"
+    "img/circuit-build-v020-20261206.webp",
+    "img/circuit-schematic-v020-20261206.webp",
+    "img/circuit-analysis-v020-20261206.webp"
   ],
   "url": "https://circuit.sikumilab.com/",
   "record": {
-    "q": "昔、エフェクターを作り、抵抗やコンデンサ、ダイオードを交換して音の違いを試していた。\n\n部品の仕様書に載っている数値や特性曲線から回路の動きを計算すれば、あの実験をブラウザでもできないだろうか。同じ演奏のまま部品を一つ変え、弱く弾いたときと強く弾いたときの反応を聴き比べたくなった。\n\n比較の仕組みには、「FMオペラボ」で考えた、再生位置や音量などの条件をそろえ、耳と数値で違いを確かめる方法を参考にした。\n\n試聴で好みの音を探し、部品を調整し、最終的には実際に作るところへつなげたい。",
-    "m": "回路を編集する「BUILD」と、コンパクトエフェクター風のツマミで音を調整する「PLAY」を用意した。\n\n抵抗、コンデンサ、ダイオード、オペアンプ、電源電圧を変更できる。RAT型やTS-9風、オートワウ、低域・中域・高域を別々に歪ませる構成など、10種類の回路プリセット・31音色から部品を調整していける。\n\nクラビネット風の合成音に加え、自分で弾いたクリーンなギター録音も収録した。同じ演奏で入力の強さを変え、歪み方やワウの反応を比較できる。\n\n加工音はWAVに書き出せる。現在の試聴設定を示す図に加え、9V電池で組む固定値の製作例を用意し、回路図・部品表・端子ごとの配線先をPDF・DXFに保存できる。",
-    "w": "探していたのは、ピックが当たったあと、一瞬押し込まれてから音が膨らむような手応えだった。単に歪みを深くしたり、音を遅らせたりしても、欲しい感触にはならなかった。\n\n音量の違いも判断を難しくする。回路へ入れる信号の強さと、聴く音量を別々に調整し、出力のツマミも使いやすい範囲に合わせる必要があった。\n\n実際に作るには、信号の流れが分かるだけの図では足りなかった。部品の端子や電源、極性、ジャックやスイッチまで、何をどこにつなぐかを追える必要があった。",
-    "a": "実録ギターをRAT型の近似回路に通し、帰還抵抗を変えて試聴した。探していた手応えに近かった33 kΩを「アタック」として残した。過去に自作したTS-9や、検出用の部品をLEDに替えてベースへ組み込んだオートワウの経験も、追加する回路の着想になっている。\n\n試聴用の音量合わせと、回路としての出力調整を分けた。入力ゲインで歪みやワウのかかり方を変え、出力側では聴く音量を調整する。可変抵抗の特性や直列抵抗も変え、原音と同じ平均音量になるLEVELの位置を確認できる。\n\n製作用の図では、ICなどのピン番号、部品の極性、電源、ジャック、フットスイッチの接続先を示した。試聴で選んだ部品値は「試聴モデル」、製作の参考にする固定回路は「製作用」として確認できる。DXF出力には「サクズ」の作図の仕組みを参考にした。\n\n音源の処理はブラウザ内で行い、入力したWAVは外部へ送らない。準備後は通信なしでも使える。回路の計算には近似を含み、製作例も実機を組んで電圧や音を確かめる検証はこれからになる。\n\n昔は、部品を交換してから音を確かめていた。今度は画面の中で試し、気に入った回路を実際に組んでみたい。"
+    "q": "昔、エフェクターを作り、抵抗やコンデンサ、ダイオードを交換して音の違いを試していた。\n\n部品の仕様書に載っている数値や特性曲線から回路の動きを計算すれば、あの実験をブラウザでもできないだろうか。同じ演奏のまま部品を変え、弱く弾いたときと強く弾いたときの反応を聴き比べたくなった。\n\n比較の仕組みには、「FMオペラボ」で考えた、再生位置や音量などの条件をそろえ、耳と数値で違いを確かめる方法を参考にした。最終的には、気に入った回路を実際に作るところへつなげたい。",
+    "m": "回路を編集する「BUILD」と、コンパクトエフェクター風のツマミで音を調整する「PLAY」を用意した。\n\nRAT風、TS-9風、SD-1風、オートワウなど、13種類の回路プリセット・34音色から部品を調整できる。低域・中域・高域を別々に歪ませて重ねる構成もある。\n\nクラビネット風の合成音と、自分で弾いたクリーンなギター録音を収録した。入力の強さを変えて歪みやワウの反応を調べ、共通のキャビネットシミュレーションで、スピーカーを通したような音の違いも比較できる。\n\n加工音はWAVに保存できる。試聴設定の図と、9V電池で組む固定値の製作例を分け、回路図・部品表・端子ごとの配線先をPDF・DXFに書き出せる。",
+    "w": "強く弾いた瞬間に、気持ちよく歪んでほしい。ところが、音量だけが飛び出し、「ブチッ」「バリッ」と聞こえる設定があった。歪みを深くするだけでは、欲しい弾き心地にならなかった。\n\nキャビネットの音作りも、高域を削るだけでは、ピッキングの輪郭まで失われる。どの周波数を残し、どこを抑えるかを確かめる必要があった。\n\n製作のための図面にも課題があった。段ごとの説明図だけでは、電源やスイッチも含めて、何をどこにつなぐかを追いにくかった。",
+    "a": "同じギター録音を使い、音量の飛び出しと波形の変化を調べた。強い入力でダイオードが早めに働くよう回路を調整し、アタックを歪みで受け止める方向へ改めた。\n\n入力ゲインで回路へのかかり方を変え、出力側では聴く音量を調整する。試聴用の音量補正に加え、実際の出力回路で原音と同じ平均音量になるツマミの位置も確認できる。\n\nキャビネットは、公開されている周波数カーブを参考にした試聴モデルを追加した。回路を替えても同じキャビネット設定を保ち、回路側の違いと、後段の響きの違いを確かめられるようにした。\n\n製作用の図は、入力から出力、電源、ジャック、フットスイッチまでを一枚で追える形にした。ピン番号や極性、端子ごとの接続先も添えている。\n\n音源の処理はブラウザ内で行い、入力したWAVは外部へ送らない。準備後は通信なしでも使える。計算には近似を含み、製作例を組んで電圧や音を測る検証はこれからになる。\n\n昔は、部品を交換してから音を確かめていた。今度は画面の中で試し、気に入った回路を実際に組んでみたい。"
+  },
+  "video": {
+    "src": "img/circuit-demo-20261206.mp4",
+    "poster": "img/circuit-demo-poster-20261206.webp",
+    "caption": "試聴操作の記録（v0.20.0・約59秒）。同じギター演奏で、原音と加工音、回路やキャビネットを切り替える様子です。音声付きで再生できます。"
   }
 },
 
@@ -1236,7 +1245,7 @@ const PLACEHOLDER = `
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const ASSET_VERSION = "20261205-6";
+const ASSET_VERSION = "20261206-1";
 const assetURL = src => src + (src.includes("?") ? "&" : "?") + "v=" + ASSET_VERSION;
 
 function cardHTML(item, id){
@@ -1265,7 +1274,14 @@ function cardHTML(item, id){
       ${r.notice ? `<p class="notice">${esc(r.notice)}</p>` : ''}
       <dl>
         <dt>気になったこと</dt><dd>${esc(r.q)}</dd>
-        <dt>${esc(r.mLabel || 'つくったもの')}</dt><dd>${esc(r.m)}</dd>
+        <dt>${esc(r.mLabel || 'つくったもの')}</dt><dd>${esc(r.m)}${item.video ? `
+          <figure class="demo-video">
+            <video controls playsinline preload="none" poster="${esc(assetURL(item.video.poster))}" aria-label="${esc(item.name)}の試聴操作動画">
+              <source src="${esc(assetURL(item.video.src))}" type="video/mp4">
+              動画を再生できない場合は、<a href="${esc(assetURL(item.video.src))}">MP4を開く</a>からご覧ください。
+            </video>
+            <figcaption>${esc(item.video.caption)}</figcaption>
+          </figure>` : ''}</dd>
         <dt>${esc(r.wLabel || 'ぶつかったこと')}</dt><dd>${esc(r.w)}</dd>
         <dt>${esc(r.aLabel || 'どうしたか')}</dt><dd>${esc(r.a)}</dd>
       </dl>
@@ -1296,7 +1312,10 @@ const makerBox = document.querySelector('.maker');
 
 /* 開いているものを全部閉じる（記録・つくっている人） */
 function closeAll(){
-  main.querySelectorAll('.record.open').forEach(r => r.classList.remove('open'));
+  main.querySelectorAll('.record.open').forEach(r => {
+    r.querySelectorAll('video').forEach(video => video.pause());
+    r.classList.remove('open');
+  });
   main.querySelectorAll('button.more[aria-expanded="true"]').forEach(b => {
     b.setAttribute('aria-expanded','false');
     b.textContent = '記録を読む';
@@ -1347,6 +1366,9 @@ if(makerBox){
    （例: "AI-OCR" を入れておくと、その中の "OCR" は光りません）
    ------------------------------------------------------------- */
 const TERMS = {
+  "ピッキング":"ピックや指で弦を弾くこと。弾く強さや位置、当て方によって、音の立ち上がりや音色が変わる。",
+  "キャビネット":"ギターアンプなどのスピーカーを収める筐体。スピーカーの種類や数、箱の構造によって響きや音の成分が変わる。",
+  "キャビネットシミュレーション":"ギターアンプのスピーカーや筐体を通したときの音の変化を、計算で近似する仕組み。ダイオードサーキットラボでは、主に周波数ごとの音量の変化を試す。",
   "帰還":"出力の一部を入力側へ戻すこと。増幅器では、戻し方や途中の部品によって増幅率や周波数特性などが変わる。",
   "可変抵抗":"ツマミなどの操作で抵抗値を変えられる電子部品。音量や音色などの調整に使う。",
   "オートワウ":"入力した音の強弱に応じて、強調する周波数帯が動くエフェクター。足で操作するワウペダルと異なり、演奏の強さなどでかかり方が変わる。",
